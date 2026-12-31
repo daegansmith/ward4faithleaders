@@ -698,6 +698,70 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // 6b. Free Special Report opt-in handler (with direct PDF fallback)
+  document.querySelectorAll("[data-report-form]").forEach((form) => {
+    const statusBox = form.parentElement.querySelector("[data-report-status]");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const btn = form.querySelector('button[type="submit"]');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Preparing your report...";
+
+      const name = form.querySelector('[name="name"]').value.trim();
+      const email = form.querySelector('[name="email"]').value.trim();
+      const roleEl = form.querySelector('[name="role"]');
+      const role = roleEl ? roleEl.value : "Ward 4 Neighbor";
+      const website = form.querySelector('[name="website"]').value;
+
+      const showLinks = (downloadUrl, readUrl, firstName) => {
+        statusBox.innerHTML = "";
+        statusBox.classList.remove("is-error");
+        statusBox.appendChild(el("strong", "", `Here is your copy of The Sidewalk Solution, ${firstName}!`));
+        statusBox.appendChild(document.createElement("br"));
+        statusBox.appendChild(
+          document.createTextNode("Read it right on your phone now, or download the printable PDF to keep and share.")
+        );
+        const actions = el("div", "inline-actions");
+        const pdfLink = el("a", "btn btn-gold btn--sm", "Download Printable PDF");
+        pdfLink.href = downloadUrl;
+        pdfLink.target = "_blank";
+        pdfLink.rel = "noopener noreferrer";
+        const readLink = el("a", "btn btn-primary btn--sm", "Read Online Now");
+        readLink.href = readUrl;
+        actions.appendChild(pdfLink);
+        actions.appendChild(readLink);
+        statusBox.appendChild(actions);
+        statusBox.classList.add("is-visible");
+      };
+
+      try {
+        const resp = await fetch(`${HUB_API}/api/report`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, role, website }),
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || "Could not unlock right now.");
+        }
+        form.reset();
+        showLinks(
+          data.downloadUrl || "/assets/docs/The-Sidewalk-Solution-Ward-4-Report.pdf",
+          data.readUrl || "/report/read/",
+          name
+        );
+      } catch {
+        showLinks("/assets/docs/The-Sidewalk-Solution-Ward-4-Report.pdf", "/report/read/", name || "friend");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    });
+  });
+
   // 7. Copy email helper buttons
   document.querySelectorAll("[data-copy-email]").forEach((btn) => {
     btn.addEventListener("click", async () => {

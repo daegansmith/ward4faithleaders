@@ -91,20 +91,23 @@ export default {
     try {
       // GET /api/hub -> public read only (never returns private emails)
       if (request.method === "GET" && path === "/api/hub") {
-        const [rsvps, voices, communityEvents, joinCountRaw] = await Promise.all([
+        const [rsvps, voices, communityEvents, joinCountRaw, reportCountRaw] = await Promise.all([
           readJson(env, "public:rsvps", {}),
           readJson(env, "public:voices", []),
           readJson(env, "public:communityEvents", []),
           env.WARD4_HUB.get("public:joinCount"),
+          env.WARD4_HUB.get("public:reportCount"),
         ]);
 
         const joinCount = parseInt(joinCountRaw || "0", 10) || 0;
+        const reportCount = parseInt(reportCountRaw || "0", 10) || 0;
         return json({
           ok: true,
           rsvps,
           voices: Array.isArray(voices) ? voices : [],
           communityEvents: Array.isArray(communityEvents) ? communityEvents : [],
           joinCount,
+          reportCount,
         });
       }
 
@@ -330,6 +333,51 @@ export default {
         return json({ ok: true, joinCount, duplicate: alreadyJoined });
       }
 
+      // POST /api/report -> Free Special Report opt-in (syncs cleanly to Mailchimp later)
+      if (path === "/api/report") {
+        const name = cleanText(body.name, 80);
+        const email = cleanText(body.email, 160).toLowerCase();
+        const role = cleanText(body.role, 80) || "Ward 4 Neighbor";
+
+        if (!name) {
+          return json({ ok: false, error: "Please enter your first name." }, 400);
+        }
+        if (!isValidEmail(email)) {
+          return json({ ok: false, error: "Please enter a valid email address." }, 400);
+        }
+
+        const reports = await readJson(env, "private:reports", []);
+        const list = Array.isArray(reports) ? reports : [];
+        const alreadyRequested = list.some((entry) => entry.email === email);
+
+        const record = {
+          id: makeId("rep"),
+          name,
+          email,
+          role,
+          createdAt: new Date().toISOString(),
+        };
+
+        list.unshift(record);
+        let reportCount = parseInt((await env.WARD4_HUB.get("public:reportCount")) || "0", 10) || 0;
+        if (!alreadyRequested) {
+          reportCount += 1;
+        }
+
+        await Promise.all([
+          writeJson(env, "private:reports", list.slice(0, 1000)),
+          env.WARD4_HUB.put("public:reportCount", String(reportCount)),
+        ]);
+
+        return json({
+          ok: true,
+          reportCount,
+          duplicate: alreadyRequested,
+          downloadUrl: "/assets/docs/The-Sidewalk-Solution-Ward-4-Report.pdf",
+          readUrl: "/report/read/",
+        });
+      }
+
       // POST /api/moderate (requires X-Admin-Key)
       if (path === "/api/moderate") {
         const key = request.headers.get("X-Admin-Key") || "";
@@ -355,13 +403,14 @@ export default {
         }
 
         if (action === "reset_test") {
-          const [rsvps, voices, events, privRsvps, privEvents, privJoins] = await Promise.all([
+          const [rsvps, voices, events, privRsvps, privEvents, privJoins, privReports] = await Promise.all([
             readJson(env, "public:rsvps", {}),
             readJson(env, "public:voices", []),
             readJson(env, "public:communityEvents", []),
             readJson(env, "private:rsvps", []),
             readJson(env, "private:communityEvents", []),
             readJson(env, "private:joins", []),
+            readJson(env, "private:reports", []),
           ]);
 
           const testEmail = "test@ward4faithleaders.com";
@@ -380,6 +429,9 @@ export default {
           const nextPrivJoins = (Array.isArray(privJoins) ? privJoins : []).filter(
             (j) => j.email !== testEmail && !String(j.name || "").startsWith("[TEST]")
           );
+          const nextPrivReports = (Array.isArray(privReports) ? privReports : []).filter(
+            (r) => r.email !== testEmail && !String(r.name || "").startsWith("[TEST]")
+          );
 
           const nextRsvps = {};
           for (const [eid, entry] of Object.entries(rsvps || {})) {
@@ -396,6 +448,10 @@ export default {
           const prevJoinCount = parseInt((await env.WARD4_HUB.get("public:joinCount")) || "0", 10) || 0;
           const nextJoinCount = Math.max(0, prevJoinCount - removedJoins);
 
+          const removedReports = (Array.isArray(privReports) ? privReports.length : 0) - nextPrivReports.length;
+          const prevReportCount = parseInt((await env.WARD4_HUB.get("public:reportCount")) || "0", 10) || 0;
+          const nextReportCount = Math.max(0, prevReportCount - removedReports);
+
           await Promise.all([
             writeJson(env, "public:rsvps", nextRsvps),
             writeJson(env, "public:voices", nextVoices),
@@ -403,7 +459,9 @@ export default {
             writeJson(env, "private:rsvps", nextPrivRsvps),
             writeJson(env, "private:communityEvents", nextPrivEvents),
             writeJson(env, "private:joins", nextPrivJoins),
+            writeJson(env, "private:reports", nextPrivReports),
             env.WARD4_HUB.put("public:joinCount", String(nextJoinCount)),
+            env.WARD4_HUB.put("public:reportCount", String(nextReportCount)),
           ]);
 
           return json({
@@ -413,6 +471,7 @@ export default {
               events: nextEvents.length,
               rsvps: nextRsvps,
               joinCount: nextJoinCount,
+              reportCount: nextReportCount,
             },
           });
         }

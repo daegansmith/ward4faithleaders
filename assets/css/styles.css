@@ -657,6 +657,212 @@ p {
   padding: 0.65rem 0.5rem 0.25rem;
 }
 
+/* ---------- Story Letter Column (Daegan Style) ---------- */
+
+.story-column {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.story-column p {
+  font-size: 1.09rem;
+  line-height: 1.72;
+  color: #1a2230;
+  margin: 0 0 1.25rem;
+}
+
+.story-column p.story-punch {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.22rem;
+  color: var(--navy-deep);
+  line-height: 1.45;
+  margin: 1.65rem 0;
+  padding-left: 1rem;
+  border-left: 4px solid var(--gold);
+}
+
+.story-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 0.55rem;
+}
+
+/* ---------- Dan Roam Napkin Doodle Frames ---------- */
+
+.doodle-frame {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  box-shadow: var(--shadow-sm);
+  margin: 2rem auto;
+  max-width: 780px;
+}
+
+.doodle-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.doodle-frame figcaption {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 0.65rem;
+  font-weight: 500;
+}
+
+/* ---------- Tactile Special Report Opt-In Box ---------- */
+
+.report-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--navy);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.report-cover-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.report-cover-wrap img {
+  width: 100%;
+  max-width: 290px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+
+.report-bullets {
+  margin: 0.9rem 0 1.25rem;
+  padding-left: 1.2rem;
+  font-size: 0.98rem;
+}
+
+.report-bullets li {
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Editorial Event & Camp Invite Posters (Replaces Weird Clip-Art) ---------- */
+
+.invite-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.invite-poster {
+  background: var(--navy-deep);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  border-top: 5px solid var(--gold);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.invite-poster--ivory {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--navy);
+}
+
+.invite-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3d79b;
+  margin-bottom: 0.55rem;
+  display: block;
+}
+
+.invite-poster--ivory .invite-eyebrow {
+  color: var(--gold-dark);
+}
+
+.invite-poster h3 {
+  color: #fff;
+  font-size: 1.42rem;
+  margin-bottom: 0.5rem;
+}
+
+.invite-poster--ivory h3 {
+  color: var(--navy-deep);
+}
+
+.invite-date {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #f3d79b;
+  margin-bottom: 0.65rem;
+}
+
+.invite-poster--ivory .invite-date {
+  color: var(--navy);
+}
+
+.invite-meta {
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 1.15rem;
+}
+
+.invite-poster--ivory .invite-meta {
+  color: var(--text-muted);
+}
+
+/* ---------- Web-Readable Report ---------- */
+
+.report-reader {
+  max-width: 720px;
+  margin-inline: auto;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--navy);
+  border-radius: var(--radius-md);
+  padding: clamp(1.75rem, 4.5vw, 3.25rem);
+  box-shadow: var(--shadow-md);
+  font-family: Charter, Georgia, "Times New Roman", serif;
+  color: #111827;
+}
+
+.report-reader h2 {
+  font-family: Charter, Georgia, "Times New Roman", serif;
+  color: #0a3263;
+  margin-top: 2.2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.report-reader h2:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.report-reader p {
+  font-size: 1.08rem;
+  line-height: 1.72;
+}
+
 /* ---------- Two-Door Portal Cards ---------- */
 
 .doors-grid {
@@ -1596,6 +1802,8 @@ p {
   .split,
   .split--even,
   .doors-grid,
+  .invite-grid,
+  .report-box,
   .card-grid--three,
   .footer-grid {
     grid-template-columns: 1fr;
