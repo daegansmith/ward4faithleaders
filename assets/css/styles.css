@@ -244,6 +244,7 @@ p {
 }
 
 .site-nav a {
+  font-family: var(--font-sans);
   text-decoration: none;
   font-size: 0.87rem;
   font-weight: 600;
