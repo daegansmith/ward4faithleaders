@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Join Us – Ward 4 Faith Leaders</title>
-  <meta name="description" content="Connect with Ward 4 Faith Leaders to join our Peace Vigils, Peace Walks, Peace Camp, or receive updates about future events.">
+  <title>Join Us | Ward 4 Faith Leaders</title>
+  <meta name="description" content="Come walk with your neighbors in Ward 4. Showing up helps the whole ward and makes your own week richer too.">
   <link rel="icon" href="/assets/images/Ward-4-Faith-Leaders-logos_transparent.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=3">
   
 </head>
 <body>
@@ -53,29 +53,81 @@
 
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">Get Involved</span>
-        <h1>Join Us</h1>
-        <p>We invite all clergy, faith communities, and Ward 4 residents to stand with us for peace and justice.</p>
+        <span class="eyebrow">Ward 4, Washington, DC</span>
+        <h1>Come Walk With Your Neighbors in Ward 4</h1>
+        <p>You already care about the streets outside your front door. Showing up with neighbors helps the whole ward and makes your own week better too.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--narrow join-story">
+        <h2>Showing Up Changes the Block</h2>
+        <p>
+          Picture a Thursday afternoon walk down Georgia Avenue NW with pastors, parents, and neighbors from down the street.
+        </p>
+        <p>
+          Picture a ten-year-old at Summer Peace Camp holding up the superhero character she just created while adults from across Ward 4 cheer her on.
+        </p>
+        <p>
+          Picture thirty quiet minutes lighting a candle beside a grieving family at a Peace Vigil.
+        </p>
+        <p>
+          When you show up, neighbors see somebody cares enough to be there in person. And you walk home feeling closer to the place you live.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">What Grows When You Step In</span>
+          <h2>Showing Up Makes Your Own Week Richer Too</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="card-grid card-grid--three">
+          <div class="benefit-card">
+            <span class="benefit-step">Relationships</span>
+            <h3>You Meet Friends Across Ward 4 Faith Traditions</h3>
+            <p>You stop nodding at strangers on the sidewalk and start knowing folks by first name across Baptist, Jewish, Lutheran, Methodist, and United Church of Christ congregations.</p>
+          </div>
+
+          <div class="benefit-card">
+            <span class="benefit-step">Your Week</span>
+            <h3>You Enjoy Good Company and a Steadier Week</h3>
+            <p>One Thursday afternoon walk or one monthly Breaking Fast Meal gives you perspective and honest conversation with people who care about Ward 4.</p>
+          </div>
+
+          <div class="benefit-card">
+            <span class="benefit-step">Next Generation</span>
+            <h3>You Watch Ward 4 Kids Grow Stronger</h3>
+            <p>Helping spread the word or supporting Peace Camp at Fellowship Baptist Church and Christ Lutheran Church gives kids a summer they remember all year.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container split">
         <div class="form-card">
-          <h2 class="mt-0">Send Us a Message</h2>
-          <p class="small-note mb-3">
-            Complete the form below and click <strong>Send</strong> to open a ready-to-send email to <a href="mailto:info@ward4faithleaders.com">info@ward4faithleaders.com</a>.
+          <h2 class="mt-0">Raise Your Hand for the Next Gathering</h2>
+          <p class="small-note mb-2">
+            Drop your name below and we will keep you posted on upcoming walks, Peace Camp, and congregation gatherings across Ward 4.
           </p>
+          <p class="rsvp-count-pill mb-2" data-join-count hidden></p>
 
           <form data-join-form>
+            <div class="hp-field" aria-hidden="true">
+              <label>Leave blank<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
             <div class="form-group">
               <label for="name">Your Name</label>
-              <input id="name" name="name" type="text" required autocomplete="name" placeholder="Full name">
+              <input id="name" name="name" type="text" required autocomplete="name" placeholder="First and last name">
             </div>
 
             <div class="form-group">
-              <label for="organization">Your Church or Organization</label>
-              <input id="organization" name="organization" type="text" autocomplete="organization" placeholder="Congregation, community group, or neighbor">
+              <label for="organization">Congregation or Neighborhood Block (optional)</label>
+              <input id="organization" name="organization" type="text" autocomplete="organization" placeholder="Your church, synagogue, group, or block">
             </div>
 
             <div class="form-group">
@@ -84,39 +136,53 @@
             </div>
 
             <div class="form-group">
-              <label for="message">I would like to ask about?</label>
-              <textarea id="message" name="message" placeholder="Tell us how you would like to get involved or ask a question..."></textarea>
+              <label>How would you like to jump in?</label>
+              <div class="checkbox-stack">
+                <label class="checkbox-row"><input type="checkbox" name="interests" value="Walk at a Prayer Walk"><span>Walk at a Prayer Walk</span></label>
+                <label class="checkbox-row"><input type="checkbox" name="interests" value="Stay informed on upcoming events"><span>Stay informed on upcoming events</span></label>
+                <label class="checkbox-row"><input type="checkbox" name="interests" value="Post events from my congregation"><span>Post events from my congregation</span></label>
+                <label class="checkbox-row"><input type="checkbox" name="interests" value="Support Summer Peace Camp"><span>Support Summer Peace Camp</span></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Anything you want to share or ask? (optional)</label>
+              <textarea id="message" name="message" placeholder="Say hello or share how we can connect..."></textarea>
             </div>
 
             <div class="form-group">
               <label class="checkbox-row" for="subscribe">
                 <input id="subscribe" name="subscribe" type="checkbox" checked>
-                <span>I wish to receive information about future events.</span>
+                <span>Send me updates about future Ward 4 gatherings.</span>
               </label>
             </div>
 
-            <button class="btn btn-primary" type="submit">Send</button>
+            <button class="btn btn-gold" type="submit">Count Me In</button>
           </form>
 
           <div class="form-status" data-form-status role="status" aria-live="polite"></div>
+
+          <div class="join-ps">
+            <strong>P.S.</strong> Bring a friend from your block next time we gather.
+          </div>
         </div>
 
         <div>
-          <div class="card card--navy-top mb-3">
-            <h3>Prefer to Email Directly?</h3>
-            <p class="mb-2">You can reach us anytime at:</p>
-            <p><strong><a href="mailto:info@ward4faithleaders.com">info@ward4faithleaders.com</a></strong></p>
-            <button type="button" class="btn btn-outline" data-copy-email="info@ward4faithleaders.com">Copy Email Address</button>
-          </div>
+          <figure class="media-frame mb-3">
+            <button type="button" class="gallery-trigger" data-lightbox data-src="/assets/images/6.20.2023-DC-Prayer-Walk-12.webp" data-alt="Neighbors bowed in prayer on a Ward 4 sidewalk" data-caption="Ward 4 neighbors praying together (June 20, 2023)">
+              <img src="/assets/images/6.20.2023-DC-Prayer-Walk-12.webp" alt="Neighbors bowed in prayer on a Ward 4 sidewalk">
+            </button>
+            <figcaption>Neighbors standing side by side on a Ward 4 sidewalk</figcaption>
+          </figure>
 
-          <div class="card">
-            <h3>Ways to Participate</h3>
-            <ul>
-              <li>Attend a <a href="/peace-walks/">Peace Walk</a> along Ward 4’s major corridors</li>
-              <li>Stand with families at a <a href="/peace-vigils/">Peace Vigil</a></li>
-              <li>Support or enroll youth in <a href="/peace-camp/">Peace Camp</a></li>
-              <li>Join our <a href="/#main-content">Call to Prayer and Fasting</a></li>
-            </ul>
+          <div class="card card--navy-top">
+            <h3>Prefer to Email Us Directly?</h3>
+            <p class="mb-2">Reach our leadership team anytime at:</p>
+            <p><strong><a href="mailto:info@ward4faithleaders.com">info@ward4faithleaders.com</a></strong></p>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-outline btn--sm" data-copy-email="info@ward4faithleaders.com">Copy Email</button>
+              <a class="btn btn-soft btn--sm" href="/events/">See Upcoming Events</a>
+            </div>
           </div>
         </div>
       </div>
@@ -135,8 +201,8 @@
               <div class="footer-brand-sub">Clergy United for Peace</div>
             </div>
           </div>
-          <p class="small-note" style="color: rgba(255,255,255,0.82); max-width: 34ch;">
-            An ecumenical coalition of clergy, congregations, and neighbors in Ward 4, Washington, DC working together for peace, justice, and community safety.
+          <p class="small-note" style="color: rgba(255,255,255,0.84); max-width: 34ch;">
+            An ecumenical coalition of Baptist, Jewish, Lutheran, Methodist, and United Church of Christ congregations and neighbors across Ward 4, Washington, DC.
           </p>
         </div>
 
@@ -158,19 +224,19 @@
 
         <div class="footer-contact">
           <h2 class="footer-heading">Connect</h2>
-          <p>General Inquiries:<br><a href="mailto:info@ward4faithleaders.com">info@ward4faithleaders.com</a></p>
-          <p>Peace Camp:<br><a href="mailto:peacecamp@ward4faithleaders.com">peacecamp@ward4faithleaders.com</a></p>
+          <p>General, Funders, and Vigils:<br><a href="mailto:info@ward4faithleaders.com">info@ward4faithleaders.com</a></p>
+          <p>Summer Peace Camp:<br><a href="mailto:peacecamp@ward4faithleaders.com">peacecamp@ward4faithleaders.com</a></p>
           <p>Peace Camp Mail:<br>5605 Colorado Ave NW<br>Washington, DC 20011</p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; <span data-year>2026</span> Ward 4 Faith Leaders — Clergy United for Peace. All rights reserved.</span>
-        <span>Washington, DC &bull; Ward 4</span>
+        <span>&copy; <span data-year>2026</span> Ward 4 Faith Leaders | Clergy United for Peace. All rights reserved.</span>
+        <span>Ward 4, Washington, DC</span>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/site.js?v=3" defer></script>
 </body>
 </html>

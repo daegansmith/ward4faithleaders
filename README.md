@@ -1,49 +1,44 @@
-# Ward 4 Faith Leaders — Website
+# Ward 4 Faith Leaders: Living Community Hub
 
-This repository contains the complete **Ward 4 Faith Leaders (Clergy United for Peace)** website, rebuilt as simple, fast, static HTML pages hosted on **Cloudflare Pages** (free, no WordPress plugins or maintenance required).
+This repository holds the complete **Ward 4 Faith Leaders (Clergy United for Peace)** website, rebuilt as a fast, living community hub on **Cloudflare Pages** + **Cloudflare Workers + KV**.
 
-## How Publishing Works
+## How Updates Work
 
-Every time a file in this GitHub repository is updated on the `main` branch, Cloudflare Pages automatically rebuilds and publishes the live website in about 30 seconds.
+Daegan manages the website, hosting, and Mailchimp updates so Ward 4 Faith Leaders never has to wrestle with WordPress plugins or technical maintenance. Just send a note, new flyer, or event date, and updates go live in under a minute.
 
-## Folder & File Guide
+## Live Architecture
+
+- **Frontend:** Pure static HTML + `assets/css/styles.css` + `assets/js/site.js` (hosted on Cloudflare Pages: `https://ward4faithleaders.pages.dev`).
+- **Community Hub API:** `worker/worker.js` deployed to `https://ward4-hub-api.daegansmith.workers.dev` backed by Cloudflare KV (`WARD4_HUB`):
+  - `GET /api/hub` returns public RSVP counts, live community voices, partner-posted events, and hand-raise count (never returns private emails).
+  - `POST /api/rsvp` saves event RSVPs with 10-minute duplicate protection.
+  - `POST /api/voices` posts neighbor excitement notes and post-event recaps.
+  - `POST /api/community-events` lets member churches and community groups post their own events directly to the hub.
+  - `POST /api/join` saves Join Us hand-raises cleanly into KV.
+  - `POST /api/moderate` requires `X-Admin-Key` (stored only as a Cloudflare Worker binding, never in GitHub) to remove spam or test entries.
+
+## Folder Guide
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Homepage (mission, Prayer Walk callout, Peace Camp flyers, Call to Prayer and Fasting) |
-| `about-us/index.html` | About Us page |
-| `peace-camp/index.html` | Peace Camp (English) page + PDF download + Google Form link |
-| `campamento-de-paz/index.html` | Campamento de Paz (Spanish) page + PDF download + Google Form link |
-| `peace-vigils/index.html` | Peace Vigils description + photo gallery |
+| `index.html` | Living homepage hub (hero, funder proof bar, featured events with RSVP and calendar buttons, live Voices from Ward 4 feed, partner events, Peace Camp flyers, Call to Prayer and Fasting) |
+| `join-us/index.html` | Persuasive Join Us page and live Raise Your Hand form |
+| `events/index.html` | Full events calendar, 1-click Google Calendar and `.ics` downloads, live RSVPs, and the Post Your Event form for partner congregations |
+| `events/<slug>/index.html` | Individual event detail pages with flyer zoom, RSVP, calendar buttons, and event-specific community voices |
+| `peace-camp/index.html` | Peace Camp (English) + registration PDF + Google Form link |
+| `campamento-de-paz/index.html` | Campamento de Paz (Spanish) + registration PDF + Google Form link |
+| `peace-vigils/index.html` | Peace Vigils page and photo gallery |
 | `peace-walks/index.html` | Peace Walks page |
-| `events/index.html` | Events listing page (plus one folder per individual event) |
-| `blog/index.html` | Blog listing page |
-| `2024/08/09/peace-camp-has-begun/index.html` | Individual blog post |
-| `join-us/index.html` | Join Us inquiry form |
-| `contact/index.html` | Contact page (`info@ward4faithleaders.com` & `peacecamp@ward4faithleaders.com`) |
-| `whats-new/index.html` | Redirect stub to `/events/` (keeps old links working) |
-| `news/index.html` | Redirect stub to `/blog/` (keeps old links working) |
-| `assets/css/styles.css` | Shared site colors, fonts, layout, and mobile styling |
-| `assets/js/site.js` | Mobile menu, image zoom lightbox, and Join Us form script |
+| `about-us/index.html` | About Us page |
+| `blog/index.html` | Blog index and stories |
+| `contact/index.html` | Contact page (`info@ward4faithleaders.com`, `peacecamp@ward4faithleaders.com`) |
+| `worker/worker.js` | Cloudflare Worker source for the Community Hub API (no secrets stored here) |
+| `assets/css/styles.css` | Shared responsive stylesheet |
+| `assets/js/site.js` | Mobile menu, lightbox, calendar generator, and live Hub API client |
 | `assets/images/` | All photos, flyers, and logo |
-| `assets/docs/` | Downloadable Peace Camp registration PDFs (English & Spanish) |
+| `assets/docs/` | English and Spanish Peace Camp registration PDFs |
 
-## 5 Easy Prompts to Update the Site with AI
+## Email & DNS Notes
 
-Just open this repository with your AI assistant (Claude, ChatGPT, or Gemini) and paste a request like these:
-
-1. **Add a new event:**
-   > "Add a new Prayer Walk event to `events/index.html` for [DATE] from [TIME] at [LOCATION]. Also create a matching detail page under `events/` using the same style as the other events, and feature it in the Prayer Walk box on `index.html`."
-2. **Update Peace Camp dates:**
-   > "Update the Peace Camp dates and church locations on `peace-camp/index.html`, `campamento-de-paz/index.html`, and `index.html` to [NEW DATES]."
-3. **Post a blog update:**
-   > "Create a new blog post titled '[TITLE]' with today's date using the same layout as `2024/08/09/peace-camp-has-begun/index.html`, and add it to the top of `blog/index.html`."
-4. **Swap a flyer or photo:**
-   > "Replace the Peace Camp flyer on `index.html` with the new image I uploaded to `assets/images/[FILENAME]`."
-5. **Update contact info or donation links:**
-   > "Change the email address `[OLD]` to `[NEW]` across all HTML pages and verify no old links remain."
-
-## Notes for Later
-
-- **Email hosting:** `info@ward4faithleaders.com` and `peacecamp@ward4faithleaders.com` use Hostinger's Titan Email (`mx1.titan.email`, `mx2.titan.email`). Keep those MX and SPF DNS records intact when switching DNS to Cloudflare.
-- **Join Us form:** Currently opens a pre-filled email draft to `info@ward4faithleaders.com` so it works with zero server setup. You can swap it to a Google Form or a form endpoint (Formspree, Web3Forms, or a Cloudflare Worker) anytime by updating the form handler in `assets/js/site.js`.
+- **Email hosting:** `info@ward4faithleaders.com` and `peacecamp@ward4faithleaders.com` use Hostinger Titan Email (`mx1.titan.email`, `mx2.titan.email`, SPF `v=spf1 include:spf.titan.email ~all`). Keep those MX and SPF records intact when pointing DNS to Cloudflare.
+- **Mailchimp:** Existing Mailchimp list stays intact so email reputation is preserved. Invite `daegansmith@me.com` as an Admin/Manager inside Mailchimp so campaigns can be drafted and sent directly.
