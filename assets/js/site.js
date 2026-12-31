@@ -190,10 +190,10 @@ function renderCommunityEvents() {
         el(
           "p",
           "small-note mb-2",
-          "Partner churches and neighborhood groups can add events straight to this Ward 4 hub so the whole community sees where to show up next."
+          "Partner congregations and neighborhood groups can add events straight to this Ward 4 hub so the whole community sees where to show up next."
         )
       );
-      const cta = el("a", "btn btn-primary btn--sm", "Post Your Church or Community Event");
+      const cta = el("a", "btn btn-primary btn--sm", "Post Your Congregation or Community Event");
       cta.href = "/events/#submit-event";
       empty.appendChild(cta);
       container.appendChild(empty);
@@ -311,7 +311,7 @@ function ensureRsvpModal() {
           <input id="rsvp-name" name="name" type="text" required placeholder="First and last name">
         </div>
         <div class="form-group">
-          <label for="rsvp-org">Church or Neighborhood (optional)</label>
+          <label for="rsvp-org">Congregation or Neighborhood (optional)</label>
           <input id="rsvp-org" name="org" type="text" placeholder="Congregation or Ward 4 block">
         </div>
         <div class="form-group">
@@ -676,7 +676,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const subject = `Ward 4 Faith Leaders: ${name}`;
         const bodyLines = [
           `Name: ${name}`,
-          `Church or Neighborhood: ${organization || "(Not provided)"}`,
+          `Congregation or Neighborhood: ${organization || "(Not provided)"}`,
           `Email Address: ${email}`,
           `Interests: ${interests.join(", ") || "(General)"}`,
           `Future event updates: ${subscribe ? "Yes" : "No"}`,
