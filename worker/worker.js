@@ -79,6 +79,59 @@ function makeId(prefix) {
   return `${prefix}_${Date.now().toString(36)}_${rand}`;
 }
 
+async function md5Hex(str) {
+  const data = new TextEncoder().encode(str);
+  const hashBuffer = await crypto.subtle.digest("MD5", data);
+  return [...new Uint8Array(hashBuffer)]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+async function syncToMailchimp(env, { email, name = "", org = "", tag = "" }) {
+  if (!env.MAILCHIMP_API_KEY || !env.MAILCHIMP_AUDIENCE_ID || !email) return false;
+  try {
+    const dc = env.MAILCHIMP_DC || env.MAILCHIMP_API_KEY.split("-").pop() || "us21";
+    const hash = await md5Hex(email.trim().toLowerCase());
+    const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    const fname = parts[0] || "";
+    const lname = parts.slice(1).join(" ");
+    const auth = "Basic " + btoa(`anystring:${env.MAILCHIMP_API_KEY}`);
+    const base = `https://${dc}.api.mailchimp.com/3.0/lists/${env.MAILCHIMP_AUDIENCE_ID}/members/${hash}`;
+
+    const res = await fetch(base, {
+      method: "PUT",
+      headers: {
+        Authorization: auth,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email_address: email.trim().toLowerCase(),
+        status_if_new: "subscribed",
+        merge_fields: {
+          FNAME: fname,
+          LNAME: lname,
+        },
+      }),
+    });
+
+    if (res.ok && tag) {
+      await fetch(`${base}/tags`, {
+        method: "POST",
+        headers: {
+          Authorization: auth,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          tags: [{ name: tag, status: "active" }],
+        }),
+      });
+    }
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -185,6 +238,7 @@ export default {
           writeJson(env, "public:rsvps", publicRsvps),
           writeJson(env, "private:rsvps", privateRsvps.slice(0, 500)),
           env.WARD4_HUB.put(dedupeKey, "1", { expirationTtl: 600 }),
+          email ? syncToMailchimp(env, { email, name, org, tag: "Website RSVP" }) : Promise.resolve(),
         ]);
 
         return json({
@@ -328,6 +382,7 @@ export default {
         await Promise.all([
           writeJson(env, "private:joins", list.slice(0, 1000)),
           env.WARD4_HUB.put("public:joinCount", String(joinCount)),
+          subscribe ? syncToMailchimp(env, { email, name, org: organization, tag: "Website Join Us" }) : Promise.resolve(),
         ]);
 
         return json({ ok: true, joinCount, duplicate: alreadyJoined });
@@ -367,6 +422,7 @@ export default {
         await Promise.all([
           writeJson(env, "private:reports", list.slice(0, 1000)),
           env.WARD4_HUB.put("public:reportCount", String(reportCount)),
+          syncToMailchimp(env, { email, name, tag: "Community Guide" }),
         ]);
 
         return json({
