@@ -677,7 +677,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const bodyLines = [
           `Name: ${name}`,
           `Church or Neighborhood: ${organization || "(Not provided)"}`,
-          `Best Email: ${email}`,
+          `Email Address: ${email}`,
           `Interests: ${interests.join(", ") || "(General)"}`,
           `Future event updates: ${subscribe ? "Yes" : "No"}`,
           "",
@@ -698,7 +698,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 6b. Free Special Report opt-in handler (with direct PDF fallback)
+  // 6b. Community Guide email signup handler (with direct PDF fallback)
   document.querySelectorAll("[data-report-form]").forEach((form) => {
     const statusBox = form.parentElement.querySelector("[data-report-status]");
     form.addEventListener("submit", async (event) => {
@@ -708,7 +708,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const btn = form.querySelector('button[type="submit"]');
       const origText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = "Preparing your report...";
+      btn.textContent = "Preparing your guide...";
 
       const name = form.querySelector('[name="name"]').value.trim();
       const email = form.querySelector('[name="email"]').value.trim();
@@ -719,10 +719,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const showLinks = (downloadUrl, readUrl, firstName) => {
         statusBox.innerHTML = "";
         statusBox.classList.remove("is-error");
-        statusBox.appendChild(el("strong", "", `Here is your copy of The Sidewalk Solution, ${firstName}!`));
+        statusBox.appendChild(el("strong", "", `Here is the Ward 4 Faith Leaders Guide, ${firstName}.`));
         statusBox.appendChild(document.createElement("br"));
         statusBox.appendChild(
-          document.createTextNode("Read it right on your phone now, or download the printable PDF to keep and share.")
+          document.createTextNode("Read it online now, or download the printable PDF to keep and share.")
         );
         const actions = el("div", "inline-actions");
         const pdfLink = el("a", "btn btn-gold btn--sm", "Download Printable PDF");
@@ -745,16 +745,16 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         const data = await resp.json();
         if (!resp.ok || !data.ok) {
-          throw new Error(data.error || "Could not unlock right now.");
+          throw new Error(data.error || "Could not save your signup right now.");
         }
         form.reset();
         showLinks(
-          data.downloadUrl || "/assets/docs/The-Sidewalk-Solution-Ward-4-Report.pdf",
+          data.downloadUrl || "/assets/docs/Ward-4-Faith-Leaders-Guide.pdf",
           data.readUrl || "/report/read/",
           name
         );
       } catch {
-        showLinks("/assets/docs/The-Sidewalk-Solution-Ward-4-Report.pdf", "/report/read/", name || "friend");
+        showLinks("/assets/docs/Ward-4-Faith-Leaders-Guide.pdf", "/report/read/", name || "friend");
       } finally {
         btn.disabled = false;
         btn.textContent = origText;

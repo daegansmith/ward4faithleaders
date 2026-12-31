@@ -333,7 +333,7 @@ export default {
         return json({ ok: true, joinCount, duplicate: alreadyJoined });
       }
 
-      // POST /api/report -> Free Special Report opt-in (syncs cleanly to Mailchimp later)
+      // POST /api/report -> Community Guide & email updates signup
       if (path === "/api/report") {
         const name = cleanText(body.name, 80);
         const email = cleanText(body.email, 160).toLowerCase();
@@ -373,7 +373,7 @@ export default {
           ok: true,
           reportCount,
           duplicate: alreadyRequested,
-          downloadUrl: "/assets/docs/The-Sidewalk-Solution-Ward-4-Report.pdf",
+          downloadUrl: "/assets/docs/Ward-4-Faith-Leaders-Guide.pdf",
           readUrl: "/report/read/",
         });
       }
