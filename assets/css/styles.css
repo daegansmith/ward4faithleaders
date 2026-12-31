@@ -31,7 +31,8 @@
   --max-w: 1140px;
   --max-w-narrow: 780px;
   --font-display: "Merriweather", Georgia, "Times New Roman", serif;
-  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 *,
@@ -46,10 +47,10 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 18px;
+  font-family: var(--font-body);
+  font-size: 18.5px;
   font-weight: 400;
-  line-height: 1.72;
+  line-height: 1.75;
   color: var(--text);
   background-color: var(--ivory);
   -webkit-font-smoothing: antialiased;
@@ -318,11 +319,12 @@ p {
 }
 
 .hero-subtitle {
-  font-size: clamp(1.02rem, 1.5vw, 1.14rem);
-  color: rgba(255, 255, 255, 0.93);
-  max-width: 60ch;
+  font-family: var(--font-body);
+  font-size: clamp(1.12rem, 1.6vw, 1.24rem);
+  color: #ffffff;
+  max-width: 58ch;
   margin-bottom: 1.75rem;
-  line-height: 1.7;
+  line-height: 1.72;
 }
 
 .hero-actions {
@@ -666,9 +668,10 @@ p {
 }
 
 .story-column p {
-  font-size: 1.18rem;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
   font-weight: 400;
-  line-height: 1.76;
+  line-height: 1.78;
   color: #111827;
   margin: 0 0 1.25rem;
   text-indent: 1.75rem;
@@ -862,8 +865,9 @@ p {
 }
 
 .report-reader p {
-  font-size: 1.16rem;
-  line-height: 1.76;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.78;
   color: #111827;
   text-indent: 1.75rem;
 }
